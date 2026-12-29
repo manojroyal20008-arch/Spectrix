@@ -14,7 +14,13 @@ public class VisionNProperties {
 
     private String appName = "VisionN Surveillance Backend API";
     private String version = "1.0.0";
-    private List<String> corsOrigins = List.of("http://localhost:3000", "http://localhost:5173");
+    private List<String> corsOrigins = List.of(
+            "http://localhost:3000",
+            "http://127.0.0.1:3000",
+            "http://localhost:5173",
+            "http://127.0.0.1:5173",
+            "http://localhost:5500",
+            "http://127.0.0.1:5500");
     private Storage storage = new Storage();
     private Detection detection = new Detection();
     private Rules rules = new Rules();
