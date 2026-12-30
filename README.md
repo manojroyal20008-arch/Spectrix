@@ -1,6 +1,6 @@
 # VisionN — AI Surveillance Support Backend (NEXITH '26)
 
-JSON-only REST + WebSocket backend built to match your project technology stack:
+REST + WebSocket backend with an integrated operator dashboard, built to match your project technology stack:
 
 | Layer | Technology | Purpose |
 |---|---|---|
@@ -8,7 +8,7 @@ JSON-only REST + WebSocket backend built to match your project technology stack:
 | Video Processing | **OpenCV (Java)** (`org.openpnp:opencv:4.9.0-0`) | Video frame reading, annotation, clip saving, DNN inference |
 | Object Detection | **YOLOv8 ONNX** (via OpenCV DNN) | Detect people and watched objects (`models/yolov8n.onnx`) |
 | Database | **MySQL** (+ optional `h2` dev profile) | Store cameras, alerts, timestamps, review audit logs, operators |
-| Dashboard | *(Kept separate per backend-only scope)* | Pure JSON APIs + WebSocket ready for HTML/CSS/JS consumption |
+| Dashboard | **Spring Boot static resources** | Same-origin operator console for cameras, incident review, and detection runs |
 
 > **Human-in-the-Loop Guarantee:** Object detection alone does not prove theft. Raw detections never raise alerts directly — every detection passes through `SimpleTracker` → `RuleEngine`, and AI-created alerts are strictly locked to `"Potential Event"`. Only a human operator calling `PATCH /api/alerts/{id}/review` can mark an alert `"Under Review"`, `"Confirmed / Genuine Incident"`, or `"False Alert"`.
 
@@ -21,6 +21,7 @@ D:\Spectrix\
 ├── pom.xml                                  # Maven config (Spring Boot, Validation, WebSocket, OpenCV Java, MySQL)
 ├── .env.example                             # Environment variables template
 ├── run_demo.ps1                             # Standalone end-to-end PowerShell demo script
+├── train_model.ps1                          # Simple COCO sample fine-tuning + ONNX export
 ├── models/
 │   └── .gitkeep                             # Place yolov8n.onnx here for real YOLO detection
 ├── uploads/
@@ -38,6 +39,7 @@ D:\Spectrix\
     │   ├── controller/                      # HealthController, CameraController, AlertController, DetectController, AuthController
     │   └── demo/DemoClipGenerator.java      # Generates 3 synthetic CCTV MP4 clips via OpenCV Java
     └── resources/
+        ├── static/                          # Spectrix operator dashboard (served at /)
         ├── application.properties           # Default MySQL profile
         ├── application-h2.properties        # Zero-install H2 (MySQL-mode) fallback profile
         └── sql/schema.sql                   # Explicit MySQL DDL reference script
@@ -68,6 +70,13 @@ D:\Spectrix\models\yolov8n.onnx
 ```
 *(Or override with `YOLO_MODEL_PATH`.)* If you want to demo offline before exporting the ONNX file, use `-MockDetector` with `run_demo.ps1` (explicitly opt-in OpenCV HSV detector running through the exact same `SimpleTracker` + `RuleEngine`).
 
+### 4. Fine-tune the model with a sample dataset
+Install Python 3.10 or newer, then run this from the project folder:
+```powershell
+.\train_model.ps1
+```
+The first run installs Ultralytics, downloads its small COCO128 sample dataset and pretrained YOLOv8n weights, fine-tunes for 10 epochs, and exports the result to `models/yolov8n.onnx`. To do a tiny test run first, use `.\train_model.ps1 -Dataset coco8 -Epochs 1`. The COCO datasets keep all 80 class IDs expected by the current Java detector. Restart the backend after training to load the new model.
+
 ---
 
 ## Running the Backend Locally
@@ -86,6 +95,8 @@ Verify health:
 ```powershell
 curl.exe http://127.0.0.1:8000/api/health
 ```
+
+Open the operator dashboard at **http://127.0.0.1:8000/**. It loads camera and alert data from this backend, subscribes to `/ws/alerts` for live events, and provides camera registration, video analysis, evidence inspection, and human review actions. If you use VS Code Live Server (port 5500) or a dev server on port 3000/5173, the dashboard connects to port 8000 automatically; other ports can use `?backend=http://localhost:8000`. If `AUTH_REQUIRED=true`, use the operator sign-in control in the dashboard.
 
 ---
 

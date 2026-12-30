@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101412">
+  <title>Spectrix — Intelligence, in focus.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#" aria-label="Spectrix home">
+        <span class="brand-mark"><span></span><span></span><span></span></span>
+        <span class="brand-word">spectrix<span class="brand-period">.</span></span>
+      </a>
+      <div class="workspace-label">WORKSPACE</div>
+      <button class="workspace-switch" type="button">
+        <span class="workspace-icon">N</span>
+        <span><strong>Northstar HQ</strong><small>Security operations</small></span>
+        <span class="chevron">⌄</span>
+      </button>
+      <nav class="primary-nav" aria-label="Main navigation">
+        <div class="nav-caption">MONITOR</div>
+        <button class="nav-item active" data-view="overview"><span class="nav-icon">◫</span>Overview<span class="nav-current"></span></button>
+        <button class="nav-item" data-view="cameras"><span class="nav-icon">◎</span>Cameras<span class="nav-count" id="nav-camera-count">—</span></button>
+        <button class="nav-item" data-view="alerts"><span class="nav-icon">◉</span>Incident queue<span class="nav-count alert-count" id="nav-alert-count">0</span></button>
+        <div class="nav-caption nav-caption-spaced">SYSTEM</div>
+        <button class="nav-item" id="scan-nav"><span class="nav-icon">⌁</span>Run analysis</button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="system-card">
+          <div class="system-card-top"><span class="status-dot" id="system-dot"></span><span id="system-label">Connecting to node</span><span class="system-signal">●●●</span></div>
+          <div class="system-card-sub" id="system-sub">Establishing secure link…</div>
+          <div class="system-divider"></div>
+          <div class="system-metric"><span>HUMAN REVIEW</span><span class="metric-on">ENFORCED</span></div>
+        </div>
+        <button class="operator-button" id="operator-button">
+          <span class="operator-avatar" id="operator-avatar">OP</span>
+          <span class="operator-copy"><strong id="operator-name">Operator</strong><small id="operator-role">Console access</small></span>
+          <span class="operator-menu">···</span>
+        </button>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <button class="mobile-menu" id="mobile-menu" aria-label="Toggle navigation">☰</button>
+        <div class="breadcrumb"><span>Northstar HQ</span><span class="breadcrumb-slash">/</span><strong id="breadcrumb-current">Overview</strong></div>
+        <div class="topbar-actions">
+          <div class="live-pill"><span class="live-pulse"></span><span id="connection-label">SYNCING</span></div>
+          <span class="topbar-divider"></span>
+          <span class="clock" id="clock">--:--:--</span>
+          <button class="icon-button" id="refresh-button" aria-label="Refresh data" title="Refresh data">↻</button>
+        </div>
+      </header>
+
+      <div class="page-content">
+        <section class="welcome-row">
+          <div class="welcome-copy">
+            <div class="eyebrow"><span class="eyebrow-line"></span><span id="current-date">TODAY</span><span class="eyebrow-year">/ <span id="current-year"></span></span></div>
+            <h1>Intelligence,<br><em>in focus.</em></h1>
+            <p class="welcome-sub">A clear view of what matters. Your perimeter, in real time.</p>
+          </div>
+          <div class="welcome-actions">
+            <button class="button button-quiet" id="add-camera-button"><span class="button-plus">＋</span> Add camera</button>
+            <button class="button button-primary" id="run-scan-button"><span class="scan-icon">⌁</span> Run analysis <span class="button-arrow">↗</span></button>
+          </div>
+        </section>
+
+        <section class="hero-panel" aria-label="Live operations">
+          <div class="hero-grid"></div>
+          <div class="hero-glow"></div>
+          <div class="hero-copy">
+            <div class="hero-kicker"><span class="tiny-square"></span> SPECTRIX OPERATIONS <span class="hero-kicker-line"></span> <span>01 / 04</span></div>
+            <h2>See the whole<br>picture<span class="hero-asterisk">.</span></h2>
+            <p>Every signal, every camera, every moment<br>that deserves a closer look.</p>
+            <button class="hero-link" id="hero-review-button">Review incident queue <span>↗</span></button>
+          </div>
+          <div class="hero-art" id="hero-art" aria-label="Floating interactive evidence volumes">
+            <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+            <button class="floating-book book-back" data-book="archive" aria-label="Open archive volume">
+              <span class="book-pages"></span><span class="book-spine"></span><span class="book-cover"><span class="book-label">FIELD<br>NOTES</span><span class="book-number">VOL. 02</span><span class="book-emblem">✳</span></span>
+            </button>
+            <button class="floating-book book-main" data-book="incidents" aria-label="Open incident volume">
+              <span class="book-pages"></span><span class="book-spine"></span><span class="book-cover"><span class="book-label">INCIDENT<br>ATLAS</span><span class="book-rule"></span><span class="book-number">SPECTRIX / 2026</span><span class="book-emblem">◈</span></span>
+            </button>
+            <button class="floating-book book-front" data-book="signals" aria-label="Open signal volume">
+              <span class="book-pages"></span><span class="book-spine"></span><span class="book-cover"><span class="book-label">QUIET<br>SIGNALS</span><span class="book-number">FIELD JOURNAL</span><span class="book-emblem">⌁</span></span>
+            </button>
+            <div class="art-caption"><span class="art-caption-dot"></span> THE LIVING ARCHIVE <span>—</span> ALWAYS IN MOTION</div>
+            <div class="art-coordinate">40° 43' 12.8" N<br>73° 59' 04.1" W</div>
+          </div>
+          <div class="hero-index">S / 001</div>
+        </section>
+
+        <section class="metrics-grid" aria-label="Operations summary">
+          <article class="metric-card">
+            <div class="metric-heading"><span>CAMERAS ONLINE</span><span class="metric-symbol">◎</span></div>
+            <div class="metric-value"><strong id="metric-online">—</strong><span class="metric-of">/ <span id="metric-total">—</span></span></div>
+            <div class="metric-footer"><span class="metric-indicator green"></span><span id="metric-camera-caption">Waiting for camera data</span><span class="metric-chart">▁▃▂▅▃▆▄</span></div>
+          </article>
+          <article class="metric-card metric-card-alert">
+            <div class="metric-heading"><span>NEEDS ATTENTION</span><span class="metric-symbol">◉</span></div>
+            <div class="metric-value"><strong id="metric-pending">0</strong><span class="metric-unit">open</span></div>
+            <div class="metric-footer"><span class="metric-indicator amber"></span><span>Awaiting human review</span><button class="text-action" data-view="alerts">View queue ↗</button></div>
+          </article>
+          <article class="metric-card">
+            <div class="metric-heading"><span>ANALYSIS ENGINE</span><span class="metric-symbol">⌁</span></div>
+            <div class="metric-value engine-value"><strong id="metric-engine">—</strong></div>
+            <div class="metric-footer"><span class="metric-indicator green"></span><span id="metric-engine-caption">Backend health check pending</span><span class="engine-badge">VISIONN</span></div>
+          </article>
+        </section>
+
+        <section class="dashboard-grid">
+          <article class="panel camera-panel" id="camera-section">
+            <div class="panel-heading">
+              <div><div class="section-eyebrow">YOUR PERIMETER</div><h3>Camera network <span class="heading-dot"></span></h3></div>
+              <button class="view-all" data-view="cameras">All cameras <span>↗</span></button>
+            </div>
+            <div class="camera-list" id="camera-list"><div class="loading-state"><span class="loader"></span>Connecting to camera network</div></div>
+            <div class="panel-footer"><span id="camera-footer-label">Camera health updates live</span><span class="panel-footer-mark">SPECTRIX / LIVE</span></div>
+          </article>
+          <article class="panel activity-panel" id="alert-section">
+            <div class="panel-heading">
+              <div><div class="section-eyebrow">SIGNAL / RESPONSE</div><h3>Incident queue <span class="queue-count" id="queue-count">00</span></h3></div>
+              <button class="view-all" data-view="alerts">Full log <span>↗</span></button>
+            </div>
+            <div class="activity-list" id="activity-list"><div class="loading-state"><span class="loader"></span>Listening for activity</div></div>
+            <div class="panel-footer"><span class="live-feed-label"><span class="live-pulse small"></span> Live event stream</span><span class="panel-footer-mark" id="last-update-label">—</span></div>
+          </article>
+        </section>
+
+        <footer class="page-footer"><span>BUILT FOR THE MOMENTS BETWEEN THE MOMENTS.</span><span>VISIONN <i>×</i> SPECTRIX</span></footer>
+      </div>
+    </main>
+  </div>
+
+  <div class="toast-region" id="toast-region" aria-live="polite"></div>
+  <div class="modal-backdrop" id="modal-backdrop" hidden>
+    <section class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <button class="modal-close" id="modal-close" aria-label="Close dialog">×</button>
+      <div class="modal-eyebrow" id="modal-eyebrow">SPECTRIX / OPERATIONS</div>
+      <h2 id="modal-title">Add a camera</h2>
+      <p class="modal-description" id="modal-description">Bring another point of view into your perimeter.</p>
+      <div id="modal-content"></div>
+    </section>
+  </div>
+</body>
+</html>
