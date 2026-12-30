@@ -71,7 +71,7 @@ if ($VideoPath) {
     Write-Host "`n[1/5] Generating synthetic CCTV clips via POST /api/detect/demo-clips..."
     $clips = (Invoke-VisionNApi -Method "POST" -Path "/api/detect/demo-clips").data
     Write-Host "  - restricted_zone: $($clips.restricted_zone)"
-    Write-Host "  - loitering:       $($clips.loitering)"
+    Write-Host "  - waiting:         $($clips.loitering)"
     Write-Host "  - object_removed:  $($clips.object_removed)"
 
     $scenarios = @(

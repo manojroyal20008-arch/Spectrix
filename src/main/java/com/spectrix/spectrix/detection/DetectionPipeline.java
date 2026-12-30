@@ -262,7 +262,7 @@ public class DetectionPipeline {
         int height = annotated.rows();
 
         drawZones(annotated, ruleConfig.restrictedZones(), new Scalar(0, 0, 255), "RESTRICTED", width, height);
-        drawZones(annotated, ruleConfig.loiteringZones(), new Scalar(0, 165, 255), "LOITERING", width, height);
+        drawZones(annotated, ruleConfig.loiteringZones(), new Scalar(0, 165, 255), "WAITING", width, height);
         drawZones(annotated, ruleConfig.monitoredObjectZones(), new Scalar(255, 200, 0), "OBJECT ZONE", width, height);
 
         for (Detection det : detections) {

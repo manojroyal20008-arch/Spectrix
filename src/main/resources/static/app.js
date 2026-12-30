@@ -204,7 +204,13 @@
 
   function eventTitle(alert) {
     const eventType = (alert.event_type || "security_event").replace(/[_-]+/g, " ");
-    return eventType.replace(/\b\w/g, (letter) => letter.toUpperCase());
+    return eventType
+      .replace(/\bloitering\b/gi, "waiting")
+      .replace(/\b\w/g, (letter) => letter.toUpperCase());
+  }
+
+  function displayRuleName(value) {
+    return String(value || "Activity rule").replace(/\bloitering\b/gi, "waiting");
   }
 
   function renderAlerts() {
@@ -350,7 +356,7 @@
     $("#modal-title").textContent = eventTitle(alert);
     $("#modal-description").textContent = `${alert.camera_name || alert.camera_id} · ${alert.camera_location || "Location not specified"}`;
     $("#modal-content").innerHTML = `${media}
-      <div class="detail-meta"><div><small>CAPTURED</small><strong>${escapeHtml(new Date(alert.timestamp).toLocaleString())}</strong></div><div><small>CONFIDENCE</small><strong>${Math.round((alert.confidence_score || 0) * 100)}%</strong></div><div><small>RULE</small><strong>${escapeHtml(alert.rule_name || "Activity rule")}</strong></div><div><small>STATUS</small><strong>${escapeHtml(status)}</strong></div></div>
+      <div class="detail-meta"><div><small>CAPTURED</small><strong>${escapeHtml(new Date(alert.timestamp).toLocaleString())}</strong></div><div><small>CONFIDENCE</small><strong>${Math.round((alert.confidence_score || 0) * 100)}%</strong></div><div><small>RULE</small><strong>${escapeHtml(displayRuleName(alert.rule_name))}</strong></div><div><small>STATUS</small><strong>${escapeHtml(status)}</strong></div></div>
       ${needsReview ? `<div class="review-label">HUMAN REVIEW · CHOOSE AN OUTCOME</div>
       <div class="form-field review-notes"><label for="review-notes">REVIEW NOTES (OPTIONAL)</label><textarea id="review-notes" maxlength="2000" placeholder="Add context for the audit trail…"></textarea></div>
       <div class="review-actions"><button class="button" data-review="Under Review">◷ &nbsp;Under review</button><button class="button confirm" data-review="Confirmed / Genuine Incident">✓ &nbsp;Confirm incident</button><button class="button" data-review="False Alert">× &nbsp;False alert</button></div>` : `<div class="review-label">REVIEW HISTORY</div><div class="review-history">${(alert.reviews || []).map((review) => `<p>${escapeHtml(review.new_status)} · ${escapeHtml(review.operator_name || "Operator")} · ${escapeHtml(review.notes || "")}</p>`).join("") || "No review notes."}</div>`}`;
